@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Petite Bakery. — Macaron Prancis &amp; Kotak Hadiah Kemang, Jakarta</title>
+  <meta name="description" content="Boutique patisserie spesialis macaron Prancis di Kemang, Jakarta Selatan. Rakit kotak hadiah isi 6, 12, atau 24 atau pesan macaron satuan dengan pengiriman sameday." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="top-ribbon">
+    <div class="container">
+      <p class="top-ribbon__text">Dipanggang segar setiap pagi · Pengiriman sameday Jakarta · Minimal 6 pcs satuan atau Paket Box</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="top-nav">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-logo" aria-label="La Petite Bakery beranda">
+        <span class="brand-logo__dot" aria-hidden="true"></span>
+        <span>La Petite Bakery.</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#rakit-kotak" class="nav-link">Rakit Kotak</a>
+        <a href="#katalog" class="nav-link">Varian Rasa</a>
+        <a href="#info" class="nav-link">Info Pengiriman</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary btn--cart" id="open-cart-btn" aria-label="Buka keranjang belanja">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span>Keranjang (<span id="header-cart-count">0</span>)</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="open-mobile-nav-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-pill">Patisserie Kemang, Jakarta Selatan</p>
+          <h1 class="hero-title">Macaron Prancis, diracik <em>segar</em> untuk momen manis.</h1>
+          <p class="hero-lead">Cangkang almond renyah berlapis ganache lembut dalam enam varian harian. Rakit sendiri kotak hadiah atau pilih satuan sesuai selera.</p>
+          <div class="hero-cta-row">
+            <a href="#rakit-kotak" class="btn btn--primary">Rakit Kotak Hadiah</a>
+            <a href="#katalog" class="btn btn--secondary">Lihat 6 Rasa</a>
+          </div>
+          <p class="hero-facts">6 Varian Harian · Kotak Isi 6, 12 &amp; 24 · Sameday Jakarta</p>
+        </div>
+
+        <div class="hero-collage" aria-label="Galeri empat rasa macaron La Petite Bakery">
+          <figure class="collage-tile collage-tile--arch">
+            <img src="img/macaron-pink.jpg" alt="Macaron stroberi dengan taburan kelopak bunga kering di piring keramik" width="800" height="800" fetchpriority="high" />
+          </figure>
+          <figure class="collage-tile collage-tile--medallion">
+            <img src="img/macaron-green.jpg" alt="Macaron matcha hijau lembut di atas piring dengan secangkir teh hijau" width="800" height="800" />
+          </figure>
+          <figure class="collage-tile collage-tile--soft">
+            <img src="img/macaron-cream.jpg" alt="Macaron vanila krem dengan bintik biji vanila asli di kain linen" width="800" height="800" />
+          </figure>
+          <figure class="collage-tile collage-tile--pill">
+            <img src="img/macaron-row.jpg" alt="Deretan enam varian macaron La Petite Bakery: stroberi, vanila, cokelat, matcha, pistachio, dan raspberry rose" width="1200" height="360" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="rakit-kotak" aria-labelledby="rakit-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Kotak Hadiah Kustom</p>
+            <h2 class="section-title" id="rakit-heading">Rakit Kotak Hadiah</h2>
+            <p class="section-desc">Pilih kapasitas kotak, lalu ketuk tanda tambah pada varian rasa favorit Anda hingga seluruh slot terisi penuh.</p>
+          </div>
+
+          <div class="box-size-tabs" role="tablist" aria-label="Pilih ukuran kotak hadiah">
+            <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-box-id="petite">
+              <span class="pill-tab__name">Petite Box</span>
+              <span class="pill-tab__meta">Isi 6 · Rp145.000</span>
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-box-id="classic">
+              <span class="pill-tab__name">Classic Box</span>
+              <span class="pill-tab__meta">Isi 12 · Rp280.000</span>
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-box-id="grand">
+              <span class="pill-tab__name">Grand Box</span>
+              <span class="pill-tab__meta">Isi 24 · Rp550.000</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div class="tray-card">
+            <div class="tray-card__head">
+              <div>
+                <h3 class="tray-card__title" id="builder-box-title">Petite Box (Isi 6)</h3>
+                <p class="tray-card__price" id="builder-box-price">Rp145.000</p>
+              </div>
+              <div class="tray-counter" aria-live="polite">
+                <span class="tray-counter__nums" id="builder-counter">0 / 6</span>
+                <span class="tray-counter__hint" id="builder-status-text">Pilih 6 rasa lagi</span>
+              </div>
+            </div>
+
+            <div class="tray-progress" aria-hidden="true">
+              <div class="tray-progress__fill" id="builder-progress-fill"></div>
+            </div>
+
+            <div class="tray-slots tray-slots--6" id="builder-slots" aria-label="Visual susunan slot macaron di dalam kotak"></div>
+
+            <div class="tray-summary" id="builder-summary" aria-live="polite">
+              <span class="tray-summary__empty">Belum ada macaron dipilih di dalam tray.</span>
+            </div>
+
+            <p class="tray-perk">Termasuk kotak kado premium, pita satin, dan kartu ucapan.</p>
+
+            <div class="tray-actions">
+              <div class="tray-actions__pair">
+                <button type="button" class="btn btn--outline" id="builder-autofill-btn">Isi Mix Favorit</button>
+                <button type="button" class="btn btn--outline" id="builder-reset-btn">Reset</button>
+              </div>
+              <button type="button" class="btn btn--primary btn--block" id="builder-add-btn" disabled>
+                Masukkan Kotak ke Keranjang
+              </button>
+            </div>
+          </div>
+
+          <div class="flavor-picker-card">
+            <div class="flavor-picker-card__head">
+              <h3 class="flavor-picker-card__title">Pilih Isi Rasa</h3>
+              <span class="flavor-picker-card__sub">1 ketuk = 1 keping macaron</span>
+            </div>
+            <ul class="flavor-list" id="builder-flavor-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--canvas" id="katalog" aria-labelledby="katalog-heading">
+      <div class="container">
+        <div class="section-head section-head--catalog">
+          <div>
+            <p class="section-label">Koleksi Harian</p>
+            <h2 class="section-title" id="katalog-heading">Varian Rasa Macaron</h2>
+            <p class="catalog-rule-pill">Pesan satuan minimal 6 pcs (boleh campur rasa)</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter kategori rasa macaron">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-pill" data-filter="buah" aria-pressed="false">Buah &amp; Floral</button>
+            <button type="button" class="filter-pill" data-filter="cokelat" aria-pressed="false">Cokelat &amp; Vanila</button>
+            <button type="button" class="filter-pill" data-filter="teh" aria-pressed="false">Teh &amp; Kacang</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft section--info" id="info" aria-labelledby="info-heading">
+      <div class="container">
+        <h2 class="sr-only" id="info-heading">Info Kesegaran, Alergen, dan Pengiriman</h2>
+        <div class="info-columns">
+          <article class="info-col">
+            <p class="info-col__tag">Ketahanan &amp; Simpan</p>
+            <h3 class="info-col__title">Segar 4 Hari di Chiller</h3>
+            <p class="info-col__body">Dipanggang setiap pagi dalam jumlah terbatas. Simpan di wadah tertutup pada suhu 4–7 °C hingga 4 hari, lalu diamkan 10 menit sebelum dinikmati.</p>
+          </article>
+
+          <article class="info-col">
+            <p class="info-col__tag">Komposisi Utama</p>
+            <h3 class="info-col__title">Info Alergen: Almond, Telur, Susu</h3>
+            <p class="info-col__body">Cangkang dibuat dari tepung almond murni dan putih telur. Sebagian isian menggunakan krim susu, cokelat hitam, atau pasta kacang pistachio panggang.</p>
+          </article>
+
+          <article class="info-col">
+            <p class="info-col__tag">Layanan Antar</p>
+            <h3 class="info-col__title">Pengiriman Sameday Kemang &amp; Jakarta</h3>
+            <p class="info-col__body">Pesanan sebelum 14.00 WIB dikirim di hari yang sama dari dapur Kemang dengan kemasan thermal aman untuk kurir instan seluruh area Jakarta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="footer-logo">La Petite Bakery.</a>
+        <p class="footer-tagline">Butik macaron Prancis dengan bahan almond pilihan dan pengiriman sameday dari Kemang, Jakarta Selatan.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Lokasi &amp; Jam Buka</h2>
+        <p class="footer-text">Jl. Kemang Raya No. 12A, Jakarta Selatan 12730</p>
+        <p class="footer-hours">Senin–Jumat 07.00–20.00 WIB · Sabtu–Minggu 08.00–21.00 WIB</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Navigasi &amp; Pesan Cepat</h2>
+        <ul class="footer-links">
+          <li><a href="#rakit-kotak">Rakit Kotak Hadiah</a></li>
+          <li><a href="#katalog">Varian Rasa</a></li>
+          <li><a href="#info">Info Pengiriman</a></li>
+          <li>
+            <a href="https://wa.me/6285705061812?text=Halo%20La%20Petite%20Bakery%20(Demo%20Alur%20Developer)%2C%20saya%20ingin%20konsultasi%20pesanan%20macaron." target="_blank" rel="noopener noreferrer" class="footer-wa-link">WhatsApp Studio</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 La Petite Bakery. · Demo karya <a href="https://portfolio-web-ashen-seven.vercel.app/" target="_blank" rel="noopener noreferrer">Alur Developer.</a></p>
+    </div>
+  </footer>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi mobile">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__head">
+        <span class="mobile-drawer__brand">La Petite Bakery.</span>
+        <button type="button" class="drawer-close-btn drawer-close-btn--light" id="close-mobile-nav-btn" aria-label="Tutup menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Tautan cepat mobile">
+        <a href="#beranda" class="mobile-drawer__link">Beranda</a>
+        <a href="#rakit-kotak" class="mobile-drawer__link">Rakit Kotak Hadiah</a>
+        <a href="#katalog" class="mobile-drawer__link">Varian Rasa</a>
+        <a href="#info" class="mobile-drawer__link">Info Pengiriman</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <p class="mobile-drawer__addr">Jl. Kemang Raya No. 12A, Jakarta Selatan 12730</p>
+        <p class="mobile-drawer__hours">Senin–Jumat 07.00–20.00 WIB · Sabtu–Minggu 08.00–21.00 WIB</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer__shell">
+      <div class="cart-drawer__head">
+        <div>
+          <h2 class="cart-drawer__title" id="cart-drawer-title">Keranjang Pesanan</h2>
+          <p class="cart-drawer__subtitle" id="cart-item-summary">Belum ada item</p>
+        </div>
+        <button type="button" class="drawer-close-btn" id="close-cart-btn" aria-label="Tutup keranjang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-drawer__body" id="cart-body">
+        <div class="cart-empty" id="cart-empty-state">
+          <p class="cart-empty__title">Keranjang Anda masih kosong</p>
+          <p class="cart-empty__desc">Mulai dengan merakit Paket Box isi 6/12/24 atau pilih minimal 6 pcs macaron satuan.</p>
+          <a href="#rakit-kotak" class="btn btn--primary" id="cart-empty-cta">Mulai Rakit Kotak</a>
+        </div>
+
+        <div id="cart-filled-state" hidden>
+          <ul class="cart-items" id="cart-items-list"></ul>
+
+          <div class="cart-rule-box" id="cart-min-rule" hidden aria-live="polite">
+            <p class="cart-rule-box__text" id="cart-min-rule-text">Tambah 6 macaron satuan lagi untuk mencapai minimal 6 pcs, atau pilih Paket Box.</p>
+            <div class="cart-rule-bar" aria-hidden="true">
+              <div class="cart-rule-bar__fill" id="cart-min-rule-fill"></div>
+            </div>
+          </div>
+
+          <div class="cart-notes-form">
+            <h3 class="cart-notes-form__title">Detail Pengiriman (Opsional)</h3>
+            <div class="form-row">
+              <label for="order-name">Nama Pemesan</label>
+              <input type="text" id="order-name" name="orderName" placeholder="Mis. Nadya Putri" autocomplete="name" />
+            </div>
+            <div class="form-row">
+              <label for="order-slot">Jam Kirim Sameday</label>
+              <select id="order-slot" name="orderSlot">
+                <option value="Pagi (09.00–12.00 WIB)">Pagi (09.00–12.00 WIB)</option>
+                <option value="Siang (12.00–15.00 WIB)">Siang (12.00–15.00 WIB)</option>
+                <option value="Sore (15.00–18.00 WIB)">Sore (15.00–18.00 WIB)</option>
+                <option value="Ambil Langsung di Toko Kemang">Ambil Langsung di Toko Kemang</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="order-card">Pesan Kartu Ucapan</label>
+              <textarea id="order-card" name="orderCard" rows="2" placeholder="Tulis ucapan singkat untuk penerima..."></textarea>
+            </div>
+          </div>
+
+          <div class="cart-preview-box">
+            <p class="cart-preview-box__label">Preview Pesan WhatsApp</p>
+            <pre class="cart-preview-box__pre" id="cart-wa-preview"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-drawer__foot" id="cart-footer" hidden>
+        <div class="cart-subtotal">
+          <span class="cart-subtotal__label">Subtotal</span>
+          <strong class="cart-subtotal__value" id="cart-subtotal-value">Rp0</strong>
+        </div>
+        <div class="cart-footer-actions">
+          <button type="button" class="btn btn--secondary" id="cart-continue-btn">Lanjut Belanja</button>
+          <button type="button" class="btn btn--primary" id="cart-checkout-btn">Pesan via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
