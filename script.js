@@ -1,107 +1,89 @@
 'use strict';
 
 const WA_NUMBER = '6285705061812';
+const WA_PREFIX = '[Demo La Petite Bakery — Alur Developer]';
 const MIN_SINGLE_QTY = 6;
+const SINGLE_PRICE = 24000;
 
-const BOX_TYPES = {
-  petite: { id: 'petite', name: 'Petite Box', capacity: 6, price: 145000, mix: { strawberry: 1, vanilla: 1, chocolate: 1, matcha: 1, pistachio: 1, raspberry: 1 } },
-  classic: { id: 'classic', name: 'Classic Box', capacity: 12, price: 280000, mix: { strawberry: 2, vanilla: 2, chocolate: 2, matcha: 2, pistachio: 2, raspberry: 2 } },
-  grand: { id: 'grand', name: 'Grand Box', capacity: 24, price: 550000, mix: { strawberry: 4, vanilla: 4, chocolate: 4, matcha: 4, pistachio: 4, raspberry: 4 } }
+const BOX_CONFIGS = {
+  6: { capacity: 6, name: 'Kotak Isi 6', price: 135000 },
+  12: { capacity: 12, name: 'Kotak Isi 12', price: 255000 }
 };
 
 const FLAVORS = [
   {
-    id: 'strawberry',
-    name: 'Strawberry Delight',
-    code: 'STR',
-    profile: 'Buah & Floral',
-    category: 'buah',
-    note: 'Stroberi segar & krim mascarpone',
-    price: 25000,
-    color: '#E46B84',
-    textOnSwatch: '#2D0916',
-    image: 'img/macaron-pink.jpg',
-    alt: 'Macaron Strawberry Delight merah muda dengan serpihan buah stroberi kering',
-    mediaMod: ''
-  },
-  {
-    id: 'vanilla',
-    name: 'Vanilla Cream',
-    code: 'VAN',
-    profile: 'Cokelat & Vanila',
-    category: 'cokelat',
-    note: 'Ekstrak biji vanila Madagaskar',
-    price: 25000,
-    color: '#F2DFC4',
-    textOnSwatch: '#3A180D',
-    image: 'img/macaron-cream.jpg',
-    alt: 'Macaron Vanilla Cream berwarna krem gading dengan bintik vanila',
-    mediaMod: ''
-  },
-  {
-    id: 'chocolate',
-    name: 'Dark Chocolate',
-    code: 'CHC',
-    profile: 'Cokelat & Vanila',
-    category: 'cokelat',
-    note: 'Ganache cokelat hitam 70% kakao',
-    price: 28000,
-    color: '#5A3324',
-    textOnSwatch: '#FFF8F9',
-    image: 'img/macaron-brown.jpg',
-    alt: 'Macaron Dark Chocolate dengan isian ganache cokelat pekat',
-    mediaMod: ''
-  },
-  {
-    id: 'matcha',
-    name: 'Matcha Green Tea',
-    code: 'MTC',
-    profile: 'Teh & Kacang',
-    category: 'teh',
-    note: 'Matcha Uji seimbang & white choco',
-    price: 30000,
-    color: '#7E9A59',
-    textOnSwatch: '#19220D',
-    image: 'img/macaron-green.jpg',
-    alt: 'Macaron Matcha Green Tea hijau pekat berbalut bubuk matcha',
-    mediaMod: ''
-  },
-  {
-    id: 'pistachio',
-    name: 'Pistachio Nut',
-    code: 'PST',
-    profile: 'Teh & Kacang',
-    category: 'teh',
-    note: 'Praline pistachio panggang gurih',
-    price: 32000,
-    color: '#A9BA7C',
-    textOnSwatch: '#1E270C',
-    image: 'img/macaron-pistachio.jpg',
-    alt: 'Macaron Pistachio Nut hijau pastel dengan taburan kacang pistachio panggang',
-    mediaMod: ''
-  },
-  {
-    id: 'raspberry',
+    id: 'raspberry-rose',
+    num: '01',
     name: 'Raspberry Rose',
-    code: 'RSP',
-    profile: 'Buah & Floral',
-    category: 'buah',
-    note: 'Kompot raspberry & aroma mawar',
-    price: 28000,
-    color: '#C64572',
-    textOnSwatch: '#FFF8F9',
+    shortNote: 'Kompot rasberi & kelopak mawar Damaskus',
+    description: 'Kompot rasberi segar berpadu dengan sari kelopak mawar Damaskus dan cokelat putih lembut.',
+    badge: 'Signature',
+    price: SINGLE_PRICE,
     image: 'img/macaron-raspberry.jpg',
-    alt: 'Macaron Raspberry Rose berona beri lembut dengan kelopak bunga dan raspberry segar',
-    mediaMod: ''
+    alt: 'Macaron Raspberry Rose berona mawar lembut dengan isian kompot rasberi segar'
+  },
+  {
+    id: 'sicilian-pistachio',
+    num: '02',
+    name: 'Sicilian Pistachio',
+    shortNote: 'Kacang pistachio panggang Sisilia & garam laut',
+    description: 'Pasta kacang pistachio panggang asli Sisilia dengan sentuhan garam laut halus.',
+    badge: 'Mengandung Kacang',
+    price: SINGLE_PRICE,
+    image: 'img/macaron-pistachio.jpg',
+    alt: 'Macaron Sicilian Pistachio hijau lembut dengan taburan kacang pistachio panggang'
+  },
+  {
+    id: 'uji-matcha',
+    num: '03',
+    name: 'Uji Matcha',
+    shortNote: 'Teh hijau seremonial Kyoto & cokelat putih',
+    description: 'Teh hijau seremonial asal Kyoto dengan profil rasa umami yang seimbang dan pahit lembut.',
+    badge: 'Pilihan Favorit',
+    price: SINGLE_PRICE,
+    image: 'img/macaron-green.jpg',
+    alt: 'Macaron Uji Matcha hijau pekat dengan ganache teh hijau seremonial Kyoto'
+  },
+  {
+    id: 'valrhona-dark-choco',
+    num: '04',
+    name: 'Valrhona Dark Choco',
+    shortNote: 'Ganache cokelat hitam Prancis 70% Guanaja',
+    description: 'Ganache cokelat hitam Prancis 70% Guanaja yang pekat, intens, dan meleleh sempurna.',
+    badge: '70% Cokelat Hitam',
+    price: SINGLE_PRICE,
+    image: 'img/macaron-brown.jpg',
+    alt: 'Macaron Valrhona Dark Choco cokelat pekat dengan isian ganache 70 persen kakao'
+  },
+  {
+    id: 'madagascar-vanilla',
+    num: '05',
+    name: 'Madagascar Vanilla',
+    shortNote: 'Biji vanila utuh & krim mascarpone segar',
+    description: 'Biji vanila utuh Madagaskar yang diinfus dalam krim mascarpone segar selama 24 jam.',
+    badge: 'Klasik Atelier',
+    price: SINGLE_PRICE,
+    image: 'img/macaron-cream.jpg',
+    alt: 'Macaron Madagascar Vanilla krem gading dengan bintik biji vanila asli'
+  },
+  {
+    id: 'wild-strawberry',
+    num: '06',
+    name: 'Wild Strawberry',
+    shortNote: 'Stroberi liar & perasan lemon segar',
+    description: 'Stroberi liar yang dimasak perlahan dengan perasan lemon segar untuk keseimbangan rasa manis-asam.',
+    badge: 'Buah Segar',
+    price: SINGLE_PRICE,
+    image: 'img/macaron-pink.jpg',
+    alt: 'Macaron Wild Strawberry merah muda dengan kompot stroberi liar dan lemon segar'
   }
 ];
 
-const FLAVOR_BY_ID = Object.fromEntries(FLAVORS.map((f) => [f.id, f]));
+const FLAVOR_MAP = Object.fromEntries(FLAVORS.map((f) => [f.id, f]));
 
 const state = {
-  boxId: 'petite',
-  boxCounts: { strawberry: 0, vanilla: 0, chocolate: 0, matcha: 0, pistachio: 0, raspberry: 0 },
-  activeCategory: 'all',
+  boxSize: 6,
+  boxCounts: Object.fromEntries(FLAVORS.map((f) => [f.id, 0])),
   cartBoxes: [],
   cartSingles: {},
   customer: {
@@ -112,7 +94,7 @@ const state = {
 };
 
 const el = {
-  headerCartCount: document.getElementById('header-cart-count'),
+  headerCartLabel: document.getElementById('header-cart-label'),
   openCartBtn: document.getElementById('open-cart-btn'),
   closeCartBtn: document.getElementById('close-cart-btn'),
   cartDrawer: document.getElementById('cart-drawer'),
@@ -137,19 +119,18 @@ const el = {
   closeMobileNavBtn: document.getElementById('close-mobile-nav-btn'),
   mobileDrawer: document.getElementById('mobile-drawer'),
 
-  builderBoxTitle: document.getElementById('builder-box-title'),
-  builderBoxPrice: document.getElementById('builder-box-price'),
-  builderCounter: document.getElementById('builder-counter'),
-  builderStatusText: document.getElementById('builder-status-text'),
-  builderProgressFill: document.getElementById('builder-progress-fill'),
-  builderSlots: document.getElementById('builder-slots'),
-  builderSummary: document.getElementById('builder-summary'),
-  builderFlavorList: document.getElementById('builder-flavor-list'),
-  builderAutofillBtn: document.getElementById('builder-autofill-btn'),
-  builderResetBtn: document.getElementById('builder-reset-btn'),
-  builderAddBtn: document.getElementById('builder-add-btn'),
+  btnSize6: document.getElementById('btn-size-6'),
+  btnSize12: document.getElementById('btn-size-12'),
+  progressText: document.getElementById('box-progress-text'),
+  progressBar: document.getElementById('box-progress-bar'),
+  slotsGrid: document.getElementById('macaron-slots-grid'),
+  flavorList: document.getElementById('builder-flavor-list'),
+  btnAutoFill: document.getElementById('btn-auto-fill'),
+  btnReset: document.getElementById('btn-reset-box'),
+  btnAddBox: document.getElementById('btn-add-box-to-cart'),
+  builderFeedback: document.getElementById('builder-feedback'),
 
-  catalogGrid: document.getElementById('catalog-grid'),
+  lookbookRows: document.getElementById('lookbook-rows'),
   toast: document.getElementById('toast')
 };
 
@@ -157,6 +138,10 @@ let toastTimer = null;
 
 function formatRupiah(amount) {
   return 'Rp' + Number(amount).toLocaleString('id-ID');
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function showToast(message) {
@@ -172,174 +157,292 @@ function getBoxTotalSelected() {
   return Object.values(state.boxCounts).reduce((sum, n) => sum + n, 0);
 }
 
-function getSelectedBoxConfig() {
-  return BOX_TYPES[state.boxId];
-}
-
 function resetBoxCounts() {
-  Object.keys(state.boxCounts).forEach((k) => {
-    state.boxCounts[k] = 0;
+  FLAVORS.forEach((f) => {
+    state.boxCounts[f.id] = 0;
   });
 }
 
-function renderBuilder() {
-  const box = getSelectedBoxConfig();
+/* Safe DOM helper */
+function createEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/* ==========================================================================
+   Box Builder Rendering + GSAP Tactile Slot Pop
+   ========================================================================== */
+function renderBuilderFlavors() {
+  const frag = document.createDocumentFragment();
   const total = getBoxTotalSelected();
-  const remaining = box.capacity - total;
-  const pct = Math.round((total / box.capacity) * 100);
 
-  el.builderBoxTitle.textContent = `${box.name} (Isi ${box.capacity})`;
-  el.builderBoxPrice.textContent = formatRupiah(box.price);
-  el.builderCounter.textContent = `${total} / ${box.capacity}`;
-  el.builderStatusText.textContent = remaining === 0 ? 'Kotak penuh & siap!' : `Pilih ${remaining} rasa lagi`;
-  el.builderProgressFill.style.width = `${pct}%`;
-
-  // Update visual slots
-  el.builderSlots.className = `tray-slots tray-slots--${box.capacity}`;
-  const filledFlavors = [];
   FLAVORS.forEach((f) => {
-    const count = state.boxCounts[f.id] || 0;
-    for (let i = 0; i < count; i += 1) {
-      filledFlavors.push(f);
+    const qty = state.boxCounts[f.id] || 0;
+    const li = createEl('li', 'flavor-picker-item');
+
+    const info = createEl('div', 'flavor-picker-info');
+    const thumbWrap = createEl('div', 'flavor-thumb');
+    const img = document.createElement('img');
+    img.src = f.image;
+    img.alt = f.name;
+    img.width = 48;
+    img.height = 48;
+    img.loading = 'lazy';
+    thumbWrap.appendChild(img);
+
+    const textWrap = createEl('div');
+    textWrap.appendChild(createEl('h3', 'flavor-picker-name', f.name));
+    textWrap.appendChild(createEl('p', 'flavor-picker-note', f.shortNote));
+
+    info.appendChild(thumbWrap);
+    info.appendChild(textWrap);
+
+    const stepper = createEl('div', 'stepper');
+    const btnDec = createEl('button', 'stepper__btn', '−');
+    btnDec.type = 'button';
+    btnDec.dataset.boxAction = 'dec';
+    btnDec.dataset.flavorId = f.id;
+    btnDec.setAttribute('aria-label', `Kurangi ${f.name} dari kotak`);
+    btnDec.disabled = qty === 0;
+
+    const qtySpan = createEl('span', 'stepper__qty tabular-nums', String(qty));
+    qtySpan.setAttribute('aria-label', `Jumlah ${f.name}`);
+
+    const btnInc = createEl('button', 'stepper__btn', '+');
+    btnInc.type = 'button';
+    btnInc.dataset.boxAction = 'inc';
+    btnInc.dataset.flavorId = f.id;
+    btnInc.setAttribute('aria-label', `Tambah ${f.name} ke kotak`);
+    btnInc.disabled = total >= state.boxSize;
+
+    stepper.appendChild(btnDec);
+    stepper.appendChild(qtySpan);
+    stepper.appendChild(btnInc);
+
+    li.appendChild(info);
+    li.appendChild(stepper);
+    frag.appendChild(li);
+  });
+
+  el.flavorList.replaceChildren(frag);
+}
+
+function renderBuilderSlots(animateIndices) {
+  const selected = [];
+  FLAVORS.forEach((f) => {
+    const qty = state.boxCounts[f.id] || 0;
+    for (let i = 0; i < qty; i += 1) {
+      selected.push(f);
     }
   });
 
-  const slotNodes = [];
-  for (let i = 0; i < box.capacity; i += 1) {
-    const f = filledFlavors[i];
-    if (f) {
-      slotNodes.push(
-        `<div class="tray-slot is-filled" style="--slot-color: ${f.color}; --slot-text: ${f.textOnSwatch}; --slot-ring: rgba(74, 20, 43, 0.35);" aria-label="Slot ${i + 1}: ${f.name}"><span class="tray-slot__code">${f.code}</span></div>`
-      );
+  el.slotsGrid.className = `slots-grid slots-grid--${state.boxSize}`;
+  const frag = document.createDocumentFragment();
+  const nodesToAnimate = [];
+
+  for (let i = 0; i < state.boxSize; i += 1) {
+    const flavor = selected[i];
+    const slot = createEl('div', flavor ? 'macaron-slot is-filled' : 'macaron-slot');
+
+    if (flavor) {
+      slot.title = flavor.name;
+      slot.setAttribute('aria-label', `Slot ${i + 1}: ${flavor.name}`);
+      const img = document.createElement('img');
+      img.className = 'macaron-slot__img';
+      img.src = flavor.image;
+      img.alt = flavor.name;
+      img.width = 48;
+      img.height = 48;
+      slot.appendChild(img);
+
+      if (animateIndices && animateIndices.includes(i)) {
+        nodesToAnimate.push(slot);
+      }
     } else {
-      slotNodes.push(
-        `<div class="tray-slot" aria-label="Slot ${i + 1}: kosong"><span class="tray-slot__code">${i + 1}</span></div>`
-      );
+      slot.setAttribute('aria-label', `Slot ${i + 1}: kosong`);
+    }
+
+    frag.appendChild(slot);
+  }
+
+  el.slotsGrid.replaceChildren(frag);
+
+  if (nodesToAnimate.length > 0 && window.gsap && !prefersReducedMotion()) {
+    window.gsap.fromTo(
+      nodesToAnimate,
+      { scale: 0.72, opacity: 0.4 },
+      { scale: 1, opacity: 1, duration: 0.32, ease: 'back.out(1.7)', stagger: 0.03, clearProps: 'transform,opacity' }
+    );
+  }
+}
+
+function renderBuilder(animateIndices) {
+  const total = getBoxTotalSelected();
+  const pct = Math.min(100, Math.round((total / state.boxSize) * 100));
+
+  el.progressText.textContent = `${total} / ${state.boxSize} Terpilih`;
+  el.progressBar.style.width = `${pct}%`;
+  el.btnAddBox.disabled = total !== state.boxSize;
+
+  renderBuilderSlots(animateIndices);
+  renderBuilderFlavors();
+}
+
+function setBoxSize(size) {
+  if (!BOX_CONFIGS[size] || state.boxSize === size) return;
+  state.boxSize = size;
+
+  const is6 = size === 6;
+  el.btnSize6.classList.toggle('is-active', is6);
+  el.btnSize6.setAttribute('aria-selected', String(is6));
+  el.btnSize12.classList.toggle('is-active', !is6);
+  el.btnSize12.setAttribute('aria-selected', String(!is6));
+
+  while (getBoxTotalSelected() > state.boxSize) {
+    for (let i = FLAVORS.length - 1; i >= 0; i -= 1) {
+      const fid = FLAVORS[i].id;
+      if (state.boxCounts[fid] > 0) {
+        state.boxCounts[fid] -= 1;
+        break;
+      }
     }
   }
-  el.builderSlots.innerHTML = slotNodes.join('');
 
-  // Read-only summary chips
-  const activeChips = FLAVORS.filter((f) => state.boxCounts[f.id] > 0).map(
-    (f) => `<span class="summary-chip"><span class="summary-chip__dot" style="background-color: ${f.color};" aria-hidden="true"></span>${f.name} × ${state.boxCounts[f.id]}</span>`
-  );
-  el.builderSummary.innerHTML = activeChips.length > 0
-    ? activeChips.join('')
-    : '<span class="tray-summary__empty">Belum ada macaron dipilih di dalam tray.</span>';
-
-  // Flavor picker rows
-  el.builderFlavorList.innerHTML = FLAVORS.map((f) => {
-    const qty = state.boxCounts[f.id] || 0;
-    const disableMinus = qty === 0 ? 'disabled' : '';
-    const disablePlus = total >= box.capacity ? 'disabled' : '';
-    return `
-      <li class="flavor-row">
-        <div class="flavor-row__info">
-          <span class="flavor-swatch" style="background-color: ${f.color};" aria-hidden="true"></span>
-          <div>
-            <p class="flavor-row__name">${f.name}</p>
-            <p class="flavor-row__note">${f.note} (${f.code})</p>
-          </div>
-        </div>
-        <div class="stepper">
-          <button type="button" class="stepper__btn" data-box-delta="-1" data-flavor="${f.id}" aria-label="Kurangi ${f.name} dari kotak" ${disableMinus}>−</button>
-          <span class="stepper__qty" aria-label="Jumlah ${f.name}">${qty}</span>
-          <button type="button" class="stepper__btn" data-box-delta="1" data-flavor="${f.id}" aria-label="Tambah ${f.name} ke kotak" ${disablePlus}>+</button>
-        </div>
-      </li>
-    `;
-  }).join('');
-
-  el.builderAddBtn.disabled = remaining !== 0;
-  el.builderAddBtn.textContent = remaining === 0
-    ? `Masukkan Kotak ke Keranjang (${formatRupiah(box.price)})`
-    : 'Masukkan Kotak ke Keranjang';
+  el.builderFeedback.hidden = true;
+  renderBuilder();
 }
 
-function renderCatalog() {
-  const visible = state.activeCategory === 'all'
-    ? FLAVORS
-    : FLAVORS.filter((f) => f.category === state.activeCategory);
+/* ==========================================================================
+   Editorial Lookbook Rendering (Alternating Spread 01–06)
+   ========================================================================== */
+function renderLookbook() {
+  const frag = document.createDocumentFragment();
+  const pairs = [
+    { items: [FLAVORS[0], FLAVORS[1]], reversed: false },
+    { items: [FLAVORS[2], FLAVORS[3]], reversed: true },
+    { items: [FLAVORS[4], FLAVORS[5]], reversed: false }
+  ];
 
-  el.catalogGrid.innerHTML = visible.map((f) => {
-    const qty = state.cartSingles[f.id] || 0;
-    const mediaClass = f.mediaMod ? `product-card__media ${f.mediaMod}` : 'product-card__media';
-    const actionControl = qty > 0
-      ? `
-        <div class="stepper card-stepper">
-          <button type="button" class="stepper__btn" data-single-delta="-1" data-flavor="${f.id}" aria-label="Kurangi ${f.name} satuan">−</button>
-          <span class="stepper__qty" aria-label="Jumlah ${f.name} di keranjang">${qty}</span>
-          <button type="button" class="stepper__btn" data-single-delta="1" data-flavor="${f.id}" aria-label="Tambah ${f.name} satuan">+</button>
-        </div>
-      `
-      : `<button type="button" class="btn btn--primary card-add-btn" data-single-add="${f.id}">+ Tambah</button>`;
+  pairs.forEach((pair) => {
+    const row = createEl('div', 'lookbook-row');
 
-    return `
-      <article class="product-card" data-category="${f.category}">
-        <div class="${mediaClass}">
-          <img src="${f.image}" alt="${f.alt}" width="800" height="800" loading="lazy" />
-          <span class="product-card__swatch-badge">
-            <span class="product-card__swatch-dot" style="background-color: ${f.color};" aria-hidden="true"></span>
-            ${f.code}
-          </span>
-        </div>
-        <div class="product-card__body">
-          <p class="product-card__profile">${f.profile}</p>
-          <h3 class="product-card__title">${f.name}</h3>
-          <p class="product-card__note">${f.note}</p>
-          <div class="product-card__foot">
-            <span class="product-card__price">${formatRupiah(f.price)}</span>
-            ${actionControl}
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+    pair.items.forEach((f, idx) => {
+      const classes = ['lookbook-item', 'reveal-item'];
+      if (idx === 1) classes.push('lookbook-item--staggered');
+      if (pair.reversed) classes.push('lookbook-item--reversed');
+
+      const article = createEl('article', classes.join(' '));
+
+      const media = createEl('div', 'lookbook-media');
+      const img = document.createElement('img');
+      img.src = f.image;
+      img.alt = f.alt;
+      img.width = 800;
+      img.height = 800;
+      img.loading = 'lazy';
+      media.appendChild(img);
+
+      const copy = createEl('div', 'lookbook-copy');
+      const top = createEl('div');
+      top.appendChild(createEl('span', 'lookbook-num tabular-nums', f.num));
+      top.appendChild(createEl('h3', 'lookbook-name', f.name));
+      top.appendChild(createEl('p', 'lookbook-desc', f.description));
+      top.appendChild(createEl('span', 'lookbook-badge', f.badge));
+
+      const foot = createEl('div', 'lookbook-foot');
+      foot.appendChild(createEl('span', 'lookbook-price tabular-nums', formatRupiah(f.price)));
+
+      const qty = state.cartSingles[f.id] || 0;
+      if (qty > 0) {
+        const stepper = createEl('div', 'stepper stepper--light');
+        const btnDec = createEl('button', 'stepper__btn', '−');
+        btnDec.type = 'button';
+        btnDec.dataset.singleDelta = '-1';
+        btnDec.dataset.flavorId = f.id;
+        btnDec.setAttribute('aria-label', `Kurangi ${f.name} satuan`);
+
+        const qtySpan = createEl('span', 'stepper__qty tabular-nums', String(qty));
+        qtySpan.setAttribute('aria-label', `Jumlah ${f.name} di keranjang`);
+
+        const btnInc = createEl('button', 'stepper__btn', '+');
+        btnInc.type = 'button';
+        btnInc.dataset.singleDelta = '1';
+        btnInc.dataset.flavorId = f.id;
+        btnInc.setAttribute('aria-label', `Tambah ${f.name} satuan`);
+
+        stepper.appendChild(btnDec);
+        stepper.appendChild(qtySpan);
+        stepper.appendChild(btnInc);
+        foot.appendChild(stepper);
+      } else {
+        const addBtn = createEl('button', 'btn-single-add', '+ Tambah');
+        addBtn.type = 'button';
+        addBtn.dataset.singleAdd = f.id;
+        foot.appendChild(addBtn);
+      }
+
+      copy.appendChild(top);
+      copy.appendChild(foot);
+
+      article.appendChild(media);
+      article.appendChild(copy);
+      row.appendChild(article);
+    });
+
+    frag.appendChild(row);
+  });
+
+  el.lookbookRows.replaceChildren(frag);
 }
 
+/* ==========================================================================
+   Cart & WhatsApp Message Builder
+   ========================================================================== */
 function getCartMetrics() {
-  let boxItemCount = 0;
+  let boxCount = 0;
   let boxSubtotal = 0;
   state.cartBoxes.forEach((b) => {
-    boxItemCount += b.qty;
+    boxCount += b.qty;
     boxSubtotal += b.price * b.qty;
   });
 
   let singleQty = 0;
   let singleSubtotal = 0;
-  Object.entries(state.cartSingles).forEach(([id, qty]) => {
-    if (qty > 0 && FLAVOR_BY_ID[id]) {
+  Object.entries(state.cartSingles).forEach(([fid, qty]) => {
+    if (qty > 0 && FLAVOR_MAP[fid]) {
       singleQty += qty;
-      singleSubtotal += FLAVOR_BY_ID[id].price * qty;
+      singleSubtotal += FLAVOR_MAP[fid].price * qty;
     }
   });
 
-  const totalBadgeCount = boxItemCount + singleQty;
+  const totalBadge = boxCount + singleQty;
   const subtotal = boxSubtotal + singleSubtotal;
   const needsMoreSingles = singleQty > 0 && singleQty < MIN_SINGLE_QTY;
   const missingSingles = needsMoreSingles ? MIN_SINGLE_QTY - singleQty : 0;
-  const canCheckout = (boxItemCount > 0 || singleQty >= MIN_SINGLE_QTY) && !needsMoreSingles;
+  const canCheckout = (boxCount > 0 || singleQty >= MIN_SINGLE_QTY) && !needsMoreSingles;
 
-  return { boxItemCount, singleQty, totalBadgeCount, subtotal, needsMoreSingles, missingSingles, canCheckout };
+  return { boxCount, singleQty, totalBadge, subtotal, needsMoreSingles, missingSingles, canCheckout };
 }
 
 function buildWhatsAppMessage(metrics) {
-  const lines = ['Halo La Petite Bakery (Demo Alur Developer), saya ingin memesan:'];
+  const lines = [`${WA_PREFIX} Halo La Petite Bakery, saya ingin memesan:`];
 
   state.cartBoxes.forEach((boxItem, idx) => {
-    const chipsText = Object.entries(boxItem.flavors)
+    const flavorsText = Object.entries(boxItem.flavors)
       .filter(([, q]) => q > 0)
-      .map(([fid, q]) => `${FLAVOR_BY_ID[fid].name} ×${q}`)
+      .map(([fid, q]) => `${FLAVOR_MAP[fid].name} ×${q}`)
       .join(', ');
-    lines.push(`${idx + 1}. ${boxItem.name} (Isi ${boxItem.capacity}) × ${boxItem.qty} — ${formatRupiah(boxItem.price * boxItem.qty)}`);
-    lines.push(`   Rasa: ${chipsText}`);
+    lines.push(`${idx + 1}. ${boxItem.name} × ${boxItem.qty} — ${formatRupiah(boxItem.price * boxItem.qty)}`);
+    lines.push(`   Rasa: ${flavorsText}`);
   });
 
   const singleEntries = Object.entries(state.cartSingles).filter(([, q]) => q > 0);
   if (singleEntries.length > 0) {
     lines.push('Macaron Satuan:');
     singleEntries.forEach(([fid, q]) => {
-      const f = FLAVOR_BY_ID[fid];
+      const f = FLAVOR_MAP[fid];
       lines.push(`- ${f.name} × ${q} — ${formatRupiah(f.price * q)}`);
     });
   }
@@ -354,7 +457,7 @@ function buildWhatsAppMessage(metrics) {
 
 function renderCart() {
   const metrics = getCartMetrics();
-  el.headerCartCount.textContent = String(metrics.totalBadgeCount);
+  el.headerCartLabel.textContent = `Keranjang (${metrics.totalBadge})`;
 
   const hasItems = state.cartBoxes.length > 0 || metrics.singleQty > 0;
   el.cartEmptyState.hidden = hasItems;
@@ -366,70 +469,115 @@ function renderCart() {
     return;
   }
 
-  el.cartItemSummary.textContent = `${state.cartBoxes.length} paket box · ${metrics.singleQty} macaron satuan`;
+  el.cartItemSummary.textContent = `${metrics.boxCount} kotak hadiah · ${metrics.singleQty} macaron satuan`;
 
-  const boxRows = state.cartBoxes.map((boxItem, idx) => {
-    const chipsHtml = Object.entries(boxItem.flavors)
+  const frag = document.createDocumentFragment();
+
+  state.cartBoxes.forEach((boxItem, idx) => {
+    const li = createEl('li', 'cart-item');
+
+    const top = createEl('div', 'cart-item__top');
+    const titleWrap = createEl('div');
+    titleWrap.appendChild(createEl('p', 'cart-item__name', `${boxItem.name} #${idx + 1}`));
+    titleWrap.appendChild(createEl('p', 'cart-item__meta tabular-nums', `Isi ${boxItem.capacity} pcs · ${formatRupiah(boxItem.price)}/kotak`));
+
+    const rmBtn = createEl('button', 'cart-item__remove', 'Hapus');
+    rmBtn.type = 'button';
+    rmBtn.dataset.removeBox = boxItem.key;
+    rmBtn.setAttribute('aria-label', `Hapus ${boxItem.name}`);
+
+    top.appendChild(titleWrap);
+    top.appendChild(rmBtn);
+    li.appendChild(top);
+
+    const chips = createEl('ul', 'cart-flavor-chips');
+    chips.setAttribute('aria-label', 'Rincian rasa dalam kotak');
+    Object.entries(boxItem.flavors)
       .filter(([, q]) => q > 0)
-      .map(([fid, q]) => {
-        const f = FLAVOR_BY_ID[fid];
-        return `<li class="cart-flavor-chip"><span class="cart-flavor-chip__dot" style="background-color: ${f.color};" aria-hidden="true"></span>${f.name} × ${q}</li>`;
-      })
-      .join('');
+      .forEach(([fid, q]) => {
+        chips.appendChild(createEl('li', 'cart-flavor-chip', `${FLAVOR_MAP[fid].name} × ${q}`));
+      });
+    li.appendChild(chips);
 
-    return `
-      <li class="cart-item" data-cart-type="box" data-box-key="${boxItem.key}">
-        <div class="cart-item__top">
-          <div>
-            <p class="cart-item__name">${boxItem.name} #${idx + 1}</p>
-            <p class="cart-item__meta">Isi ${boxItem.capacity} pcs · ${formatRupiah(boxItem.price)}/box</p>
-          </div>
-          <button type="button" class="cart-item__remove" data-remove-box="${boxItem.key}" aria-label="Hapus ${boxItem.name}">Hapus</button>
-        </div>
-        <ul class="cart-flavor-chips" aria-label="Rincian rasa di dalam box">${chipsHtml}</ul>
-        <div class="cart-item__bottom">
-          <div class="stepper">
-            <button type="button" class="stepper__btn" data-cart-box-delta="-1" data-box-key="${boxItem.key}" aria-label="Kurangi jumlah ${boxItem.name}">−</button>
-            <span class="stepper__qty">${boxItem.qty}</span>
-            <button type="button" class="stepper__btn" data-cart-box-delta="1" data-box-key="${boxItem.key}" aria-label="Tambah jumlah ${boxItem.name}">+</button>
-          </div>
-          <span class="cart-item__line-total">${formatRupiah(boxItem.price * boxItem.qty)}</span>
-        </div>
-      </li>
-    `;
+    const bottom = createEl('div', 'cart-item__bottom');
+    const stepper = createEl('div', 'stepper stepper--light');
+    const btnDec = createEl('button', 'stepper__btn', '−');
+    btnDec.type = 'button';
+    btnDec.dataset.cartBoxDelta = '-1';
+    btnDec.dataset.boxKey = boxItem.key;
+    btnDec.setAttribute('aria-label', `Kurangi jumlah ${boxItem.name}`);
+
+    const qtySpan = createEl('span', 'stepper__qty tabular-nums', String(boxItem.qty));
+
+    const btnInc = createEl('button', 'stepper__btn', '+');
+    btnInc.type = 'button';
+    btnInc.dataset.cartBoxDelta = '1';
+    btnInc.dataset.boxKey = boxItem.key;
+    btnInc.setAttribute('aria-label', `Tambah jumlah ${boxItem.name}`);
+
+    stepper.appendChild(btnDec);
+    stepper.appendChild(qtySpan);
+    stepper.appendChild(btnInc);
+
+    bottom.appendChild(stepper);
+    bottom.appendChild(createEl('span', 'cart-item__line-total tabular-nums', formatRupiah(boxItem.price * boxItem.qty)));
+    li.appendChild(bottom);
+
+    frag.appendChild(li);
   });
 
-  const singleRows = Object.entries(state.cartSingles)
+  Object.entries(state.cartSingles)
     .filter(([, qty]) => qty > 0)
-    .map(([fid, qty]) => {
-      const f = FLAVOR_BY_ID[fid];
-      return `
-        <li class="cart-item" data-cart-type="single" data-flavor="${fid}">
-          <div class="cart-item__top">
-            <div>
-              <p class="cart-item__name">${f.name} (Satuan)</p>
-              <p class="cart-item__meta">${formatRupiah(f.price)}/pcs · ${f.profile}</p>
-            </div>
-            <button type="button" class="cart-item__remove" data-remove-single="${fid}" aria-label="Hapus ${f.name} satuan">Hapus</button>
-          </div>
-          <div class="cart-item__bottom">
-            <div class="stepper">
-              <button type="button" class="stepper__btn" data-cart-single-delta="-1" data-flavor="${fid}" aria-label="Kurangi qty ${f.name}">−</button>
-              <span class="stepper__qty">${qty}</span>
-              <button type="button" class="stepper__btn" data-cart-single-delta="1" data-flavor="${fid}" aria-label="Tambah qty ${f.name}">+</button>
-            </div>
-            <span class="cart-item__line-total">${formatRupiah(f.price * qty)}</span>
-          </div>
-        </li>
-      `;
+    .forEach(([fid, qty]) => {
+      const f = FLAVOR_MAP[fid];
+      const li = createEl('li', 'cart-item');
+
+      const top = createEl('div', 'cart-item__top');
+      const titleWrap = createEl('div');
+      titleWrap.appendChild(createEl('p', 'cart-item__name', `${f.name} (Satuan)`));
+      titleWrap.appendChild(createEl('p', 'cart-item__meta tabular-nums', `${formatRupiah(f.price)}/pcs · ${f.badge}`));
+
+      const rmBtn = createEl('button', 'cart-item__remove', 'Hapus');
+      rmBtn.type = 'button';
+      rmBtn.dataset.removeSingle = fid;
+      rmBtn.setAttribute('aria-label', `Hapus ${f.name} satuan`);
+
+      top.appendChild(titleWrap);
+      top.appendChild(rmBtn);
+      li.appendChild(top);
+
+      const bottom = createEl('div', 'cart-item__bottom');
+      const stepper = createEl('div', 'stepper stepper--light');
+      const btnDec = createEl('button', 'stepper__btn', '−');
+      btnDec.type = 'button';
+      btnDec.dataset.cartSingleDelta = '-1';
+      btnDec.dataset.flavorId = fid;
+      btnDec.setAttribute('aria-label', `Kurangi qty ${f.name}`);
+
+      const qtySpan = createEl('span', 'stepper__qty tabular-nums', String(qty));
+
+      const btnInc = createEl('button', 'stepper__btn', '+');
+      btnInc.type = 'button';
+      btnInc.dataset.cartSingleDelta = '1';
+      btnInc.dataset.flavorId = fid;
+      btnInc.setAttribute('aria-label', `Tambah qty ${f.name}`);
+
+      stepper.appendChild(btnDec);
+      stepper.appendChild(qtySpan);
+      stepper.appendChild(btnInc);
+
+      bottom.appendChild(stepper);
+      bottom.appendChild(createEl('span', 'cart-item__line-total tabular-nums', formatRupiah(f.price * qty)));
+      li.appendChild(bottom);
+
+      frag.appendChild(li);
     });
 
-  el.cartItemsList.innerHTML = [...boxRows, ...singleRows].join('');
+  el.cartItemsList.replaceChildren(frag);
 
-  // Min 6 pcs validation banner
   if (metrics.needsMoreSingles) {
     el.cartMinRule.hidden = false;
-    el.cartMinRuleText.textContent = `Tambah ${metrics.missingSingles} macaron satuan lagi untuk mencapai minimal 6 pcs, atau pilih Paket Box.`;
+    el.cartMinRuleText.textContent = `Tambah ${metrics.missingSingles} macaron satuan lagi untuk mencapai minimal ${MIN_SINGLE_QTY} pcs, atau pilih Kotak Hadiah.`;
     el.cartMinRuleFill.style.width = `${Math.round((metrics.singleQty / MIN_SINGLE_QTY) * 100)}%`;
   } else {
     el.cartMinRule.hidden = true;
@@ -437,32 +585,30 @@ function renderCart() {
 
   el.cartSubtotalValue.textContent = formatRupiah(metrics.subtotal);
 
-  const message = buildWhatsAppMessage(metrics);
-  el.cartWaPreview.textContent = message;
+  const msg = buildWhatsAppMessage(metrics);
+  el.cartWaPreview.textContent = msg;
 
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-  el.cartCheckoutBtn.dataset.waUrl = waUrl;
+  el.cartCheckoutBtn.dataset.waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   el.cartCheckoutBtn.disabled = !metrics.canCheckout;
 }
 
 function addCurrentBoxToCart() {
-  const box = getSelectedBoxConfig();
-  if (getBoxTotalSelected() !== box.capacity) return;
+  const cfg = BOX_CONFIGS[state.boxSize];
+  if (getBoxTotalSelected() !== cfg.capacity) return;
 
-  const flavorSnapshot = { ...state.boxCounts };
-  const sig = `${box.id}:${FLAVORS.map((f) => `${f.id}=${flavorSnapshot[f.id] || 0}`).join(',')}`;
-  const existing = state.cartBoxes.find((item) => item.key === sig);
+  const snapshot = { ...state.boxCounts };
+  const sig = `${cfg.capacity}:${FLAVORS.map((f) => `${f.id}=${snapshot[f.id] || 0}`).join(',')}`;
+  const existing = state.cartBoxes.find((b) => b.key === sig);
 
   if (existing) {
     existing.qty += 1;
   } else {
     state.cartBoxes.push({
       key: sig,
-      boxId: box.id,
-      name: box.name,
-      capacity: box.capacity,
-      price: box.price,
-      flavors: flavorSnapshot,
+      name: cfg.name,
+      capacity: cfg.capacity,
+      price: cfg.price,
+      flavors: snapshot,
       qty: 1
     });
   }
@@ -470,7 +616,10 @@ function addCurrentBoxToCart() {
   resetBoxCounts();
   renderBuilder();
   renderCart();
-  showToast(`${box.name} ditambahkan ke keranjang.`);
+
+  el.builderFeedback.textContent = `${cfg.name} berhasil ditambahkan ke keranjang.`;
+  el.builderFeedback.hidden = false;
+  showToast(`${cfg.name} ditambahkan ke keranjang.`);
 }
 
 function updateSingleQty(flavorId, delta) {
@@ -480,7 +629,7 @@ function updateSingleQty(flavorId, delta) {
   } else {
     state.cartSingles[flavorId] = next;
   }
-  renderCatalog();
+  renderLookbook();
   renderCart();
 }
 
@@ -500,84 +649,72 @@ function closeDialog(dialogEl) {
   }
 }
 
+/* ==========================================================================
+   Events Binding
+   ========================================================================== */
 function bindEvents() {
-  // Box size tabs
-  document.querySelectorAll('.pill-tab[data-box-id]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const nextId = tab.dataset.boxId;
-      if (!BOX_TYPES[nextId] || state.boxId === nextId) return;
-      state.boxId = nextId;
-      resetBoxCounts();
-      document.querySelectorAll('.pill-tab[data-box-id]').forEach((t) => {
-        const active = t.dataset.boxId === nextId;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      renderBuilder();
-    });
-  });
+  el.btnSize6.addEventListener('click', () => setBoxSize(6));
+  el.btnSize12.addEventListener('click', () => setBoxSize(12));
 
-  // Builder flavor steppers
-  el.builderFlavorList.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-box-delta]');
+  el.flavorList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-box-action]');
     if (!btn) return;
-    const fid = btn.dataset.flavor;
-    const delta = Number(btn.dataset.boxDelta);
-    const box = getSelectedBoxConfig();
+    const fid = btn.dataset.flavorId;
+    const action = btn.dataset.boxAction;
     const total = getBoxTotalSelected();
-    const curr = state.boxCounts[fid] || 0;
-    if (delta > 0 && total < box.capacity) {
-      state.boxCounts[fid] = curr + 1;
-      renderBuilder();
-    } else if (delta < 0 && curr > 0) {
-      state.boxCounts[fid] = curr - 1;
+
+    if (action === 'inc' && total < state.boxSize) {
+      state.boxCounts[fid] = (state.boxCounts[fid] || 0) + 1;
+      el.builderFeedback.hidden = true;
+      // Find the index of the newly added slot for tactile pop
+      let targetIdx = 0;
+      for (let i = 0; i < FLAVORS.length; i += 1) {
+        targetIdx += state.boxCounts[FLAVORS[i].id] || 0;
+        if (FLAVORS[i].id === fid) {
+          targetIdx -= 1;
+          break;
+        }
+      }
+      renderBuilder([targetIdx]);
+    } else if (action === 'dec' && (state.boxCounts[fid] || 0) > 0) {
+      state.boxCounts[fid] -= 1;
+      el.builderFeedback.hidden = true;
       renderBuilder();
     }
   });
 
-  el.builderAutofillBtn.addEventListener('click', () => {
-    const box = getSelectedBoxConfig();
-    state.boxCounts = { ...box.mix };
-    renderBuilder();
-    showToast(`Mix favorit ${box.name} siap dimasukkan ke keranjang.`);
-  });
-
-  el.builderResetBtn.addEventListener('click', () => {
-    resetBoxCounts();
-    renderBuilder();
-  });
-
-  el.builderAddBtn.addEventListener('click', addCurrentBoxToCart);
-
-  // Catalog filter pills
-  document.querySelectorAll('.filter-pill[data-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      state.activeCategory = cat;
-      document.querySelectorAll('.filter-pill[data-filter]').forEach((b) => {
-        const active = b.dataset.filter === cat;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      renderCatalog();
+  el.btnAutoFill.addEventListener('click', () => {
+    const perFlavor = state.boxSize === 6 ? 1 : 2;
+    FLAVORS.forEach((f) => {
+      state.boxCounts[f.id] = perFlavor;
     });
+    el.builderFeedback.hidden = true;
+    const allIndices = Array.from({ length: state.boxSize }, (_, i) => i);
+    renderBuilder(allIndices);
+    showToast(`Isi otomatis ${BOX_CONFIGS[state.boxSize].name} siap dimasukkan ke keranjang.`);
   });
 
-  // Catalog add / qty steppers
-  el.catalogGrid.addEventListener('click', (e) => {
+  el.btnReset.addEventListener('click', () => {
+    resetBoxCounts();
+    el.builderFeedback.hidden = true;
+    renderBuilder();
+  });
+
+  el.btnAddBox.addEventListener('click', addCurrentBoxToCart);
+
+  // Lookbook single add & stepper
+  el.lookbookRows.addEventListener('click', (e) => {
     const addBtn = e.target.closest('button[data-single-add]');
     if (addBtn) {
       const fid = addBtn.dataset.singleAdd;
       updateSingleQty(fid, 1);
-      showToast(`${FLAVOR_BY_ID[fid].name} ditambahkan ke keranjang.`);
+      showToast(`${FLAVOR_MAP[fid].name} ditambahkan ke keranjang.`);
       return;
     }
 
     const stepBtn = e.target.closest('button[data-single-delta]');
     if (stepBtn) {
-      const fid = stepBtn.dataset.flavor;
-      const delta = Number(stepBtn.dataset.singleDelta);
-      updateSingleQty(fid, delta);
+      updateSingleQty(stepBtn.dataset.flavorId, Number(stepBtn.dataset.singleDelta));
     }
   });
 
@@ -593,7 +730,7 @@ function bindEvents() {
     const rmSingle = e.target.closest('button[data-remove-single]');
     if (rmSingle) {
       delete state.cartSingles[rmSingle.dataset.removeSingle];
-      renderCatalog();
+      renderLookbook();
       renderCart();
       return;
     }
@@ -601,10 +738,9 @@ function bindEvents() {
     const boxStep = e.target.closest('button[data-cart-box-delta]');
     if (boxStep) {
       const key = boxStep.dataset.boxKey;
-      const delta = Number(boxStep.dataset.cartBoxDelta);
       const item = state.cartBoxes.find((b) => b.key === key);
       if (!item) return;
-      item.qty += delta;
+      item.qty += Number(boxStep.dataset.cartBoxDelta);
       if (item.qty <= 0) {
         state.cartBoxes = state.cartBoxes.filter((b) => b.key !== key);
       }
@@ -614,13 +750,10 @@ function bindEvents() {
 
     const singleStep = e.target.closest('button[data-cart-single-delta]');
     if (singleStep) {
-      const fid = singleStep.dataset.flavor;
-      const delta = Number(singleStep.dataset.cartSingleDelta);
-      updateSingleQty(fid, delta);
+      updateSingleQty(singleStep.dataset.flavorId, Number(singleStep.dataset.cartSingleDelta));
     }
   });
 
-  // Cart note inputs
   el.orderName.addEventListener('input', (e) => {
     state.customer.name = e.target.value;
     renderCart();
@@ -634,7 +767,7 @@ function bindEvents() {
     renderCart();
   });
 
-  // Cart modal open/close & checkout
+  // Cart drawer open/close
   el.openCartBtn.addEventListener('click', () => {
     renderCart();
     openDialog(el.cartDrawer);
@@ -642,7 +775,6 @@ function bindEvents() {
   el.closeCartBtn.addEventListener('click', () => closeDialog(el.cartDrawer));
   el.cartContinueBtn.addEventListener('click', () => closeDialog(el.cartDrawer));
   el.cartEmptyCta.addEventListener('click', () => closeDialog(el.cartDrawer));
-
   el.cartDrawer.addEventListener('click', (e) => {
     if (e.target === el.cartDrawer) closeDialog(el.cartDrawer);
   });
@@ -675,11 +807,93 @@ function bindEvents() {
   });
 }
 
+/* ==========================================================================
+   GSAP 3 + ScrollTrigger Choreography (Anti-Blank, Reduced-Motion Safe)
+   ========================================================================== */
+function initMotion() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // 1. Hero entrance stagger (runs on load, never leaves elements hidden)
+    gsap.from('.hero-anim', {
+      y: 18,
+      opacity: 0,
+      duration: 0.65,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    // 2. Subtle scroll parallax on hero visual wrapper (zero edge cropping on 6-macaron row)
+    const heroFrame = document.querySelector('.hero-frame');
+    if (heroFrame) {
+      gsap.fromTo(
+        heroFrame,
+        { y: -8 },
+        {
+          y: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroFrame,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6
+          }
+        }
+      );
+    }
+
+    // 3. Staggered editorial lift for Lookbook 01–06 & Info cards (immediateRender: false -> anti-blank!)
+    gsap.utils.toArray('.lookbook-row').forEach((row) => {
+      const items = row.querySelectorAll('.reveal-item');
+      if (!items.length) return;
+      gsap.from(items, {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+
+    const infoItems = document.querySelectorAll('.info-section .reveal-item');
+    if (infoItems.length) {
+      gsap.from(infoItems, {
+        y: 20,
+        opacity: 0,
+        duration: 0.52,
+        stagger: 0.08,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.info-section',
+          start: 'top 84%',
+          once: true
+        }
+      });
+    }
+  });
+}
+
 function init() {
   renderBuilder();
-  renderCatalog();
+  renderLookbook();
   renderCart();
   bindEvents();
+  initMotion();
 }
 
 init();
