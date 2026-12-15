@@ -1,5 +1,5 @@
 /* ==========================================================================
-   La Petite Bakery — Design Tokens (3-Layer Architecture, Stitch ACC Palette)
+   La Petite Bakery — Design Tokens (3-Layer Architecture)
    ========================================================================== */
 :root {
   /* Layer 1: Primitive Palette */
@@ -221,8 +221,24 @@ button {
 }
 
 .btn--primary {
+  position: relative;
+  overflow: hidden;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
+}
+
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-premium);
+  pointer-events: none;
+}
+
+.btn--primary:hover::after {
+  transform: translateX(125%);
 }
 
 .btn--primary:hover {
@@ -378,6 +394,19 @@ button {
   font-style: italic;
   font-weight: 400;
   color: var(--text-accent);
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .hero-aside-col {
@@ -580,11 +609,37 @@ button {
 }
 
 .slots-well {
+  position: relative;
+  overflow: hidden;
   padding: 20px 16px;
   border-radius: var(--radius-lg);
   background-color: var(--bg-builder-well);
   border: 1px solid rgba(253, 249, 246, 0.09);
   margin-bottom: 24px;
+}
+
+.slots-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(253, 249, 246, 0.2) 50%, transparent 78%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flying-macaron {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(253, 249, 246, 0.85);
+  box-shadow: 0 10px 24px rgba(24, 8, 15, 0.36);
+  pointer-events: none;
+  z-index: 160;
+  will-change: transform, opacity;
 }
 
 .slots-grid {
@@ -1756,6 +1811,10 @@ dialog::backdrop {
 
   .hero-img {
     transform: none;
+  }
+
+  .btn--primary::after {
+    display: none;
   }
 
   .lookbook-item:hover .lookbook-media img {

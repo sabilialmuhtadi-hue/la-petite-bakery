@@ -124,6 +124,7 @@ const el = {
   progressText: document.getElementById('box-progress-text'),
   progressBar: document.getElementById('box-progress-bar'),
   slotsGrid: document.getElementById('macaron-slots-grid'),
+  slotsSheen: document.getElementById('slots-sheen'),
   flavorList: document.getElementById('builder-flavor-list'),
   btnAutoFill: document.getElementById('btn-auto-fill'),
   btnReset: document.getElementById('btn-reset-box'),
@@ -272,10 +273,95 @@ function renderBuilderSlots(animateIndices) {
   if (nodesToAnimate.length > 0 && window.gsap && !prefersReducedMotion()) {
     window.gsap.fromTo(
       nodesToAnimate,
-      { scale: 0.72, opacity: 0.4 },
+      { scale: 0.72, opacity: 0.45 },
       { scale: 1, opacity: 1, duration: 0.32, ease: 'back.out(1.7)', stagger: 0.03, clearProps: 'transform,opacity' }
     );
   }
+}
+
+function triggerBoxFullSheen() {
+  if (!window.gsap || prefersReducedMotion()) return;
+  if (el.slotsSheen) {
+    window.gsap.fromTo(
+      el.slotsSheen,
+      { xPercent: -130 },
+      { xPercent: 140, duration: 0.78, ease: 'power2.inOut', overwrite: 'auto' }
+    );
+  }
+  window.gsap.fromTo(
+    el.btnAddBox,
+    { scale: 0.96 },
+    { scale: 1, duration: 0.38, ease: 'back.out(2.2)', clearProps: 'transform' }
+  );
+}
+
+function triggerCartBadgePulse() {
+  if (!window.gsap || prefersReducedMotion()) return;
+  window.gsap.fromTo(
+    el.openCartBtn,
+    { scale: 1 },
+    {
+      scale: 1.08,
+      duration: 0.16,
+      ease: 'power2.out',
+      yoyo: true,
+      repeat: 1,
+      clearProps: 'transform'
+    }
+  );
+}
+
+function animateFlyToSlot(sourceThumb, targetSlot, imageSrc) {
+  if (!window.gsap || prefersReducedMotion() || !sourceThumb || !targetSlot) return;
+  const fromRect = sourceThumb.getBoundingClientRect();
+  const toRect = targetSlot.getBoundingClientRect();
+  if (!fromRect.width || !toRect.width) return;
+
+  const flyer = document.createElement('img');
+  flyer.src = imageSrc;
+  flyer.alt = '';
+  flyer.className = 'flying-macaron';
+  flyer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(flyer);
+
+  const startX = fromRect.left + (fromRect.width - 46) / 2;
+  const startY = fromRect.top + (fromRect.height - 46) / 2;
+  const endX = toRect.left + (toRect.width - 46) / 2;
+  const endY = toRect.top + (toRect.height - 46) / 2;
+  const peakY = Math.min(startY, endY) - 52;
+
+  const proxy = { t: 0 };
+  window.gsap.set(flyer, { x: startX, y: startY, scale: 0.92, opacity: 0.96 });
+
+  window.gsap.to(proxy, {
+    t: 1,
+    duration: 0.42,
+    ease: 'power2.inOut',
+    onUpdate: () => {
+      const t = proxy.t;
+      const inv = 1 - t;
+      const x = inv * startX + t * endX;
+      // Quadratic Bezier vertical arc for parabolic patisserie toss
+      const y = inv * inv * startY + 2 * inv * t * peakY + t * t * endY;
+      const scale = 0.92 + Math.sin(t * Math.PI) * 0.22;
+      const rot = t * 14;
+      window.gsap.set(flyer, { x, y, scale, rotation: rot });
+    },
+    onComplete: () => {
+      flyer.remove();
+      window.gsap.fromTo(
+        targetSlot,
+        { scale: 0.84, boxShadow: '0 0 0 0 rgba(244, 179, 196, 0.7)' },
+        {
+          scale: 1,
+          boxShadow: '0 0 0 8px rgba(244, 179, 196, 0)',
+          duration: 0.34,
+          ease: 'back.out(2)',
+          clearProps: 'transform,boxShadow'
+        }
+      );
+    }
+  });
 }
 
 function renderBuilder(animateIndices) {
@@ -616,6 +702,7 @@ function addCurrentBoxToCart() {
   resetBoxCounts();
   renderBuilder();
   renderCart();
+  triggerCartBadgePulse();
 
   el.builderFeedback.textContent = `${cfg.name} berhasil ditambahkan ke keranjang.`;
   el.builderFeedback.hidden = false;
@@ -631,6 +718,7 @@ function updateSingleQty(flavorId, delta) {
   }
   renderLookbook();
   renderCart();
+  if (delta > 0) triggerCartBadgePulse();
 }
 
 function openDialog(dialogEl) {
@@ -638,6 +726,25 @@ function openDialog(dialogEl) {
     if (!dialogEl.open) dialogEl.showModal();
   } else {
     dialogEl.setAttribute('open', '');
+  }
+
+  if (window.gsap && !prefersReducedMotion()) {
+    const shell = dialogEl.querySelector('.cart-drawer__shell, .mobile-drawer__shell');
+    if (shell) {
+      window.gsap.fromTo(
+        shell,
+        { xPercent: 100 },
+        { xPercent: 0, duration: 0.36, ease: 'power3.out', clearProps: 'transform' }
+      );
+    }
+    const items = dialogEl.querySelectorAll('.cart-item, .mobile-drawer__link');
+    if (items.length) {
+      window.gsap.fromTo(
+        items,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.32, stagger: 0.045, delay: 0.1, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    }
   }
 }
 
@@ -664,9 +771,9 @@ function bindEvents() {
     const total = getBoxTotalSelected();
 
     if (action === 'inc' && total < state.boxSize) {
+      const sourceThumb = btn.closest('.flavor-picker-item')?.querySelector('.flavor-thumb');
       state.boxCounts[fid] = (state.boxCounts[fid] || 0) + 1;
       el.builderFeedback.hidden = true;
-      // Find the index of the newly added slot for tactile pop
       let targetIdx = 0;
       for (let i = 0; i < FLAVORS.length; i += 1) {
         targetIdx += state.boxCounts[FLAVORS[i].id] || 0;
@@ -676,6 +783,11 @@ function bindEvents() {
         }
       }
       renderBuilder([targetIdx]);
+      const targetSlot = el.slotsGrid.children[targetIdx];
+      animateFlyToSlot(sourceThumb, targetSlot, FLAVOR_MAP[fid].image);
+      if (getBoxTotalSelected() === state.boxSize) {
+        setTimeout(triggerBoxFullSheen, 340);
+      }
     } else if (action === 'dec' && (state.boxCounts[fid] || 0) > 0) {
       state.boxCounts[fid] -= 1;
       el.builderFeedback.hidden = true;
@@ -691,6 +803,7 @@ function bindEvents() {
     el.builderFeedback.hidden = true;
     const allIndices = Array.from({ length: state.boxSize }, (_, i) => i);
     renderBuilder(allIndices);
+    setTimeout(triggerBoxFullSheen, 240);
     showToast(`Isi otomatis ${BOX_CONFIGS[state.boxSize].name} siap dimasukkan ke keranjang.`);
   });
 
@@ -808,8 +921,76 @@ function bindEvents() {
 }
 
 /* ==========================================================================
-   GSAP 3 + ScrollTrigger Choreography (Anti-Blank, Reduced-Motion Safe)
+   GSAP 3 + ScrollTrigger Choreography (Exclusive Patisserie Edition)
    ========================================================================== */
+function splitTitleWords(titleEl) {
+  if (!titleEl || titleEl.dataset.splitDone === '1') return [];
+  titleEl.dataset.splitDone = '1';
+  const wordInners = [];
+  const childNodes = Array.from(titleEl.childNodes);
+  const frag = document.createDocumentFragment();
+
+  childNodes.forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.textContent.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const mask = createEl('span', 'word-mask');
+          const inner = createEl('span', 'word-inner', part);
+          mask.appendChild(inner);
+          frag.appendChild(mask);
+          wordInners.push(inner);
+        }
+      });
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const cloneTag = document.createElement(node.tagName.toLowerCase());
+      const parts = node.textContent.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          cloneTag.appendChild(document.createTextNode(part));
+        } else {
+          const mask = createEl('span', 'word-mask');
+          const inner = createEl('span', 'word-inner', part);
+          mask.appendChild(inner);
+          cloneTag.appendChild(mask);
+          wordInners.push(inner);
+        }
+      });
+      frag.appendChild(cloneTag);
+    }
+  });
+
+  titleEl.replaceChildren(frag);
+  return wordInners;
+}
+
+function initMagneticButtons(gsap) {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const targets = document.querySelectorAll('.btn--primary, .btn-cart');
+  targets.forEach((btn) => {
+    const qx = gsap.quickTo(btn, 'x', { duration: 0.32, ease: 'power3.out' });
+    const qy = gsap.quickTo(btn, 'y', { duration: 0.32, ease: 'power3.out' });
+
+    btn.addEventListener('pointermove', (e) => {
+      if (btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      qx(relX * 8);
+      qy(relY * 6);
+    });
+
+    btn.addEventListener('pointerleave', () => {
+      qx(0);
+      qy(0);
+    });
+  });
+}
+
 function initMotion() {
   if (!window.gsap || !window.ScrollTrigger) return;
   const gsap = window.gsap;
@@ -819,24 +1000,68 @@ function initMotion() {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // 1. Hero entrance stagger (runs on load, never leaves elements hidden)
-    gsap.from('.hero-anim', {
-      y: 18,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
-    });
+    // 1. Hero Editorial Word-Split + Curtain Reveal
+    const heroTitle = document.querySelector('.hero-title');
+    const heroWords = splitTitleWords(heroTitle);
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // 2. Subtle scroll parallax on hero visual wrapper (zero edge cropping on 6-macaron row)
+    heroTl.from('.hero-headline-col .eyebrow', {
+      y: 12,
+      opacity: 0,
+      duration: 0.5,
+      clearProps: 'transform,opacity'
+    }, 0);
+
+    if (heroWords.length) {
+      heroTl.from(heroWords, {
+        yPercent: 108,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.055,
+        clearProps: 'transform,opacity'
+      }, 0.06);
+    }
+
+    heroTl.from('.hero-aside-col .hero-anim', {
+      y: 16,
+      opacity: 0,
+      duration: 0.58,
+      stagger: 0.08,
+      clearProps: 'transform,opacity'
+    }, 0.16);
+
     const heroFrame = document.querySelector('.hero-frame');
+    const heroImg = document.querySelector('.hero-img');
+    if (heroFrame) {
+      heroTl.from(heroFrame, {
+        clipPath: 'inset(14% 0% 0% 0% round 10px)',
+        y: 18,
+        duration: 0.85,
+        clearProps: 'clipPath,transform'
+      }, 0.2);
+    }
+    if (heroImg) {
+      heroTl.from(heroImg, {
+        scale: 1.05,
+        duration: 0.95,
+        clearProps: 'transform'
+      }, 0.2);
+    }
+
+    heroTl.from('.hero-floating-pill', {
+      y: 14,
+      opacity: 0,
+      duration: 0.52,
+      clearProps: 'transform,opacity'
+    }, 0.48);
+
+    // 2. Subtle scroll float on hero frame (zero edge cropping)
     if (heroFrame) {
       gsap.fromTo(
         heroFrame,
-        { y: -8 },
+        { y: -6 },
         {
-          y: 12,
+          y: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: heroFrame,
@@ -848,15 +1073,16 @@ function initMotion() {
       );
     }
 
-    // 3. Staggered editorial lift for Lookbook 01–06 & Info cards (immediateRender: false -> anti-blank!)
+    // 3. Lookbook 01–06 Curtain Reveal + Image Settle
     gsap.utils.toArray('.lookbook-row').forEach((row) => {
-      const items = row.querySelectorAll('.reveal-item');
+      const items = row.querySelectorAll('.lookbook-item');
       if (!items.length) return;
+
       gsap.from(items, {
-        y: 22,
+        y: 24,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.1,
+        duration: 0.62,
+        stagger: 0.12,
         ease: 'power3.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
@@ -866,15 +1092,46 @@ function initMotion() {
           once: true
         }
       });
+
+      const medias = row.querySelectorAll('.lookbook-media');
+      gsap.from(medias, {
+        clipPath: 'inset(10% 0% 0% 0% round 8px)',
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 86%',
+          once: true
+        }
+      });
+
+      const imgs = row.querySelectorAll('.lookbook-media img');
+      gsap.from(imgs, {
+        scale: 1.08,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 86%',
+          once: true
+        }
+      });
     });
 
+    // 4. Info & Hampers staggered reveal
     const infoItems = document.querySelectorAll('.info-section .reveal-item');
     if (infoItems.length) {
       gsap.from(infoItems, {
         y: 20,
         opacity: 0,
-        duration: 0.52,
-        stagger: 0.08,
+        duration: 0.56,
+        stagger: 0.09,
         ease: 'power3.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
@@ -885,6 +1142,29 @@ function initMotion() {
         }
       });
     }
+
+    // 5. Magnetic micro-interaction on desktop primary CTAs
+    initMagneticButtons(gsap);
+  });
+
+  // Desktop-only editorial depth parallax between left & right lookbook columns
+  mm.add('(min-width: 1025px) and (prefers-reduced-motion: no-preference)', () => {
+    gsap.utils.toArray('.lookbook-item--staggered').forEach((card) => {
+      gsap.fromTo(
+        card,
+        { y: 16 },
+        {
+          y: -16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8
+          }
+        }
+      );
+    });
   });
 }
 
